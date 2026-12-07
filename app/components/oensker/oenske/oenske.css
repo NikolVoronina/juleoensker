@@ -1,0 +1,373 @@
+.oenske {
+  background:
+    radial-gradient(circle at 85% 110%, var(--jul-glod-svak), transparent 45%),
+    linear-gradient(160deg, var(--jul-krem) 0%, var(--jul-papir) 55%, var(--jul-papir-moerk) 100%);
+  border: 1px solid var(--jul-linje);
+  border-radius: var(--jul-hjoerne-m);
+  box-shadow:
+    0 var(--jul-avstand-s) var(--jul-avstand-l) var(--jul-skygge),
+    inset 0 0 0 var(--jul-avstand-xs) var(--jul-krem),
+    inset 0 0 0 calc(var(--jul-avstand-xs) + 1px) var(--jul-linje);
+  color: var(--jul-blekk);
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-s);
+  list-style: none;
+  padding: var(--jul-avstand-xl) calc(var(--jul-avstand-xl) + var(--jul-avstand-m)) var(--jul-avstand-m)
+    var(--jul-avstand-l);
+  position: relative;
+  rotate: -0.8deg;
+  transition:
+    rotate 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+
+  &:nth-child(even) {
+    rotate: 0.7deg;
+  }
+
+  &:nth-child(3n) {
+    rotate: -0.3deg;
+  }
+
+  &:hover,
+  &:focus-within {
+    box-shadow:
+      0 var(--jul-avstand-m) var(--jul-avstand-xl) var(--jul-skygge),
+      0 0 var(--jul-avstand-xl) var(--jul-glod-svak),
+      inset 0 0 0 var(--jul-avstand-xs) var(--jul-krem),
+      inset 0 0 0 calc(var(--jul-avstand-xs) + 1px) var(--jul-linje);
+    rotate: 0deg;
+    transform: translateY(-4px);
+  }
+
+  &::before {
+    background: linear-gradient(
+      90deg,
+      var(--jul-vinrod) 0 3px,
+      var(--jul-rod) 3px calc(100% - 3px),
+      var(--jul-vinrod) calc(100% - 3px)
+    );
+    border-left: var(--jul-avstand-xxs) solid var(--jul-gull);
+    border-right: var(--jul-avstand-xxs) solid var(--jul-gull);
+    bottom: 0;
+    content: "";
+    position: absolute;
+    right: var(--jul-avstand-l);
+    top: 0;
+    transition: background 0.4s ease;
+    width: 18px;
+  }
+
+  &::after {
+    content: "🎀";
+    filter: drop-shadow(0 var(--jul-avstand-xxs) var(--jul-avstand-xxs) var(--jul-skygge-myk));
+    font-size: var(--jul-tekst-xxl);
+    position: absolute;
+    right: calc(var(--jul-avstand-s) - 1px);
+    top: calc(var(--jul-avstand-m) * -1);
+    transition: transform 0.4s ease;
+  }
+}
+
+.oenske--mottatt {
+  background:
+    radial-gradient(circle at 85% 110%, var(--jul-glod), transparent 55%),
+    linear-gradient(160deg, var(--jul-krem) 0%, var(--jul-gull-lys) 140%);
+
+  &::before {
+    background: linear-gradient(
+      90deg,
+      var(--jul-gull) 0 3px,
+      var(--jul-gull-lys) 3px calc(100% - 3px),
+      var(--jul-gull) calc(100% - 3px)
+    );
+    border-color: var(--jul-gull);
+  }
+
+  &::after {
+    transform: rotate(-12deg) scale(1.1);
+  }
+}
+
+.oenske--redigerer {
+  rotate: 0deg;
+}
+
+.oenske__hull {
+  background-color: var(--jul-natt);
+  border: 3px solid var(--jul-kraft);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 3px var(--jul-skygge);
+  height: 14px;
+  left: var(--jul-avstand-m);
+  position: absolute;
+  top: var(--jul-avstand-m);
+  width: 14px;
+
+  &::after {
+    border: var(--jul-avstand-xxs) solid var(--jul-kraft);
+    border-color: var(--jul-kraft) transparent transparent var(--jul-kraft);
+    border-radius: 50% 0 0;
+    content: "";
+    height: 28px;
+    left: 3px;
+    position: absolute;
+    top: -30px;
+    transform: rotate(20deg);
+    width: 18px;
+  }
+}
+
+.oenske__stempel {
+  animation: oenske-stempel 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  border: 3px double var(--jul-rod);
+  border-radius: var(--jul-hjoerne-s);
+  color: var(--jul-rod);
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-s);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+  padding: var(--jul-avstand-xxs) var(--jul-avstand-s);
+  pointer-events: none;
+  position: absolute;
+  right: calc(var(--jul-avstand-xl) + var(--jul-avstand-l));
+  text-transform: uppercase;
+  top: var(--jul-avstand-m);
+  transform: rotate(-12deg);
+}
+
+.oenske__mottatt {
+  align-items: center;
+  align-self: flex-start;
+  cursor: pointer;
+  display: inline-flex;
+  gap: var(--jul-avstand-s);
+  margin-left: var(--jul-avstand-l);
+}
+
+.oenske__avkrysning {
+  appearance: none;
+  background-color: var(--jul-krem);
+  border: var(--jul-avstand-xxs) solid var(--jul-gull);
+  border-radius: var(--jul-hjoerne-s);
+  box-shadow: inset 0 1px 3px var(--jul-skygge-myk);
+  cursor: pointer;
+  display: grid;
+  height: 26px;
+  margin: 0;
+  place-content: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+  width: 26px;
+
+  &::after {
+    color: var(--jul-krem);
+    content: "✓";
+    font-size: var(--jul-tekst-m);
+    font-weight: 600;
+    transform: scale(0);
+    transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  &:checked {
+    background: radial-gradient(circle at 35% 35%, var(--jul-rod-lys), var(--jul-rod) 55%, var(--jul-vinrod));
+    border-color: var(--jul-vinrod);
+  }
+
+  &:checked::after {
+    transform: scale(1);
+  }
+
+  &:focus-visible {
+    outline: var(--jul-avstand-xxs) solid var(--jul-gull);
+    outline-offset: var(--jul-avstand-xxs);
+  }
+}
+
+.oenske__mottatt-tekst {
+  color: var(--jul-blekk-dempet);
+  font-size: var(--jul-tekst-s);
+  font-style: italic;
+}
+
+.oenske__mottatt-tekst--ja {
+  color: var(--jul-gran);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.oenske__tittel {
+  color: var(--jul-vinrod);
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: var(--jul-avstand-xs) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.oenske__beskrivelse {
+  color: var(--jul-blekk);
+  font-size: var(--jul-tekst-m);
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.oenske__lenke {
+  align-self: flex-start;
+  color: var(--jul-gran);
+  font-size: var(--jul-tekst-s);
+  font-weight: 600;
+  text-decoration-color: var(--jul-gull);
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--jul-rod);
+  }
+}
+
+.oenske__gitt-av {
+  align-items: baseline;
+  border-top: 1px dashed var(--jul-kraft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jul-avstand-s);
+  margin: var(--jul-avstand-xs) 0 0;
+  padding-top: var(--jul-avstand-s);
+}
+
+.oenske__fra {
+  color: var(--jul-blekk-dempet);
+  font-size: var(--jul-tekst-s);
+  font-style: italic;
+}
+
+.oenske__giver {
+  color: var(--jul-vinrod);
+  font-family: var(--jul-font-skrift);
+  font-size: var(--jul-tekst-xl);
+  line-height: 1;
+}
+
+.oenske__hjerte {
+  animation: oenske-hjerte 1.6s ease-in-out infinite;
+  color: var(--jul-rod);
+  display: inline-block;
+}
+
+.oenske__gitt-av-skjema {
+  border-top: 1px dashed var(--jul-kraft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-xs);
+  margin-top: var(--jul-avstand-xs);
+  padding-top: var(--jul-avstand-s);
+}
+
+.oenske__gitt-av-etikett {
+  color: var(--jul-gran);
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-s);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.oenske__gitt-av-rad {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jul-avstand-s);
+}
+
+.oenske__gitt-av-inndata {
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--jul-avstand-xxs) dashed var(--jul-kraft);
+  color: var(--jul-blekk);
+  flex: 1 1 140px;
+  font-family: var(--jul-font-tekst);
+  font-size: var(--jul-tekst-m);
+  font-style: italic;
+  min-width: 0;
+  padding: var(--jul-avstand-xs) var(--jul-avstand-xxs);
+
+  &::placeholder {
+    color: var(--jul-blekk-dempet);
+    opacity: 0.6;
+  }
+
+  &:focus {
+    background-color: var(--jul-glod-svak);
+    border-bottom-color: var(--jul-rod);
+    border-bottom-style: solid;
+    outline: none;
+  }
+}
+
+.oenske__handlinger {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jul-avstand-xs);
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: var(--jul-avstand-s);
+}
+
+.oenske__spoersmaal {
+  color: var(--jul-vinrod);
+  font-size: var(--jul-tekst-s);
+  font-style: italic;
+  margin-right: var(--jul-avstand-xs);
+}
+
+@keyframes oenske-stempel {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(2.4);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+@keyframes oenske-hjerte {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.25);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oenske,
+  .oenske__stempel,
+  .oenske__hjerte {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,115 @@
+.meny {
+  align-items: center;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--jul-skygge-myk) 22px 26px, transparent 26px 48px),
+    repeating-linear-gradient(0deg, transparent 0 22px, var(--jul-skygge-myk) 22px 26px, transparent 26px 48px),
+    linear-gradient(180deg, var(--jul-vinrod), var(--jul-rod));
+  border-bottom: var(--jul-avstand-xs) solid var(--jul-gull);
+  box-shadow: 0 var(--jul-avstand-s) var(--jul-avstand-l) var(--jul-skygge);
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--jul-avstand-m) var(--jul-avstand-m);
+  position: relative;
+  z-index: 2;
+}
+
+.meny__lysslynge {
+  --meny-periode: 240px;
+
+  align-self: stretch;
+  background:
+    radial-gradient(
+      ellipse 50% 100% at 50% 0,
+      transparent 92%,
+      var(--jul-natt-dyp) 93%,
+      var(--jul-natt-dyp) 97%,
+      transparent 98%
+    )
+    0 0 / 60px 22px repeat-x;
+  height: 44px;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    filter: drop-shadow(0 0 6px var(--jul-glod)) drop-shadow(0 0 2px var(--jul-glod));
+    inset: 0;
+    position: absolute;
+  }
+
+  &::before {
+    animation: meny-blink 2.4s ease-in-out infinite;
+    background:
+      radial-gradient(circle at 30px 28px, var(--jul-rod-lys) 0 6px, transparent 7px) 0 0 / var(--meny-periode) 44px
+      repeat-x,
+      radial-gradient(circle at 150px 28px, var(--jul-gran-lys) 0 6px, transparent 7px) 0 0 / var(--meny-periode) 44px
+      repeat-x;
+  }
+
+  &::after {
+    animation: meny-blink 2.4s ease-in-out 1.2s infinite;
+    background:
+      radial-gradient(circle at 90px 28px, var(--jul-gull-lys) 0 6px, transparent 7px) 0 0 / var(--meny-periode) 44px
+      repeat-x,
+      radial-gradient(circle at 210px 28px, var(--jul-krem) 0 6px, transparent 7px) 0 0 / var(--meny-periode) 44px
+      repeat-x;
+  }
+}
+
+.meny__tittel {
+  align-items: center;
+  color: var(--jul-gull-lys);
+  display: flex;
+  font-family: var(--jul-font-skrift);
+  font-size: var(--jul-tekst-xxl);
+  gap: var(--jul-avstand-m);
+  line-height: 1.1;
+  text-decoration: none;
+  text-shadow: 0 0 var(--jul-avstand-m) var(--jul-glod);
+  transition: text-shadow 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--jul-gull-lys);
+    text-decoration: none;
+    text-shadow: 0 0 var(--jul-avstand-l) var(--jul-gull-lys);
+  }
+}
+
+.meny__stjerne {
+  animation: meny-glitre 3s ease-in-out infinite;
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-l);
+}
+
+@keyframes meny-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes meny-glitre {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.85) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meny__lysslynge::before,
+  .meny__lysslynge::after,
+  .meny__stjerne {
+    animation: none;
+  }
+}

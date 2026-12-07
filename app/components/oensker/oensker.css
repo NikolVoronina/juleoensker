@@ -1,0 +1,258 @@
+.oensker {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-xl);
+  margin: 0 auto;
+  max-width: var(--jul-innhold-bredde);
+  padding: var(--jul-avstand-xl) var(--jul-avstand-m) var(--jul-avstand-xxl);
+  position: relative;
+  z-index: 1;
+}
+
+.oensker__intro {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-s);
+  text-align: center;
+}
+
+.oensker__hilsen {
+  animation: oensker-tone-inn 1.2s ease-out both;
+  color: var(--jul-gull-lys);
+  font-family: var(--jul-font-skrift);
+  font-size: var(--jul-tekst-skrift);
+  line-height: 1;
+  margin: 0;
+  text-shadow:
+    0 0 var(--jul-avstand-l) var(--jul-glod),
+    0 var(--jul-avstand-xxs) var(--jul-avstand-xs) var(--jul-skygge);
+}
+
+.oensker__tittel {
+  animation: oensker-tone-inn 1.2s ease-out 0.3s both;
+  color: var(--jul-krem);
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-xl);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+
+  &::before,
+  &::after {
+    color: var(--jul-gull);
+    content: " ❧ ";
+    font-style: normal;
+  }
+
+  &::before {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+}
+
+.oensker__fremdrift {
+  align-items: center;
+  animation: oensker-tone-inn 1.2s ease-out 0.6s both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-s);
+  margin-top: var(--jul-avstand-m);
+  max-width: 480px;
+  width: 100%;
+}
+
+.oensker__stokk {
+  background-color: var(--jul-hvit-sloer);
+  border: var(--jul-avstand-xxs) solid var(--jul-gull);
+  border-radius: var(--jul-hjoerne-rund);
+  box-shadow:
+    inset 0 var(--jul-avstand-xxs) var(--jul-avstand-xs) var(--jul-skygge-myk),
+    0 0 var(--jul-avstand-m) var(--jul-glod-svak);
+  box-sizing: border-box;
+  height: 20px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.oensker__stokk-fyll {
+  animation: oensker-stokk 1.2s linear infinite;
+  background: repeating-linear-gradient(-45deg, var(--jul-rod) 0 10px, var(--jul-krem) 10px 20px);
+  background-size: 28.28px 28.28px;
+  border-radius: var(--jul-hjoerne-rund);
+  height: 100%;
+  transition: width 0.8s cubic-bezier(0.3, 1.3, 0.5, 1);
+  width: var(--oensker-fremdrift);
+}
+
+.oensker__fremdriftstekst {
+  color: var(--jul-krem);
+  font-size: var(--jul-tekst-m);
+  font-style: italic;
+  margin: 0;
+}
+
+.oensker__innhold {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-xl);
+  position: relative;
+}
+
+.oensker__liste {
+  display: grid;
+  gap: var(--jul-avstand-xl) var(--jul-avstand-l);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  margin: 0;
+  padding: var(--jul-avstand-m) 0 0;
+}
+
+.oensker__tom {
+  align-items: center;
+  color: var(--jul-krem);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-l);
+  font-style: italic;
+  gap: var(--jul-avstand-m);
+  margin: 0;
+  padding: var(--jul-avstand-xl) var(--jul-avstand-m);
+  text-align: center;
+}
+
+.oensker__tom-ikon {
+  animation: oensker-svai 4s ease-in-out infinite;
+  display: inline-block;
+  filter: drop-shadow(0 0 var(--jul-avstand-m) var(--jul-glod));
+  font-size: calc(var(--jul-tekst-xxl) * 2);
+}
+
+.oensker__overlegg {
+  align-items: center;
+  animation: oensker-tone-inn 0.3s ease-out 0.15s both;
+  backdrop-filter: blur(2px);
+  background-color: var(--jul-skygge-myk);
+  border-radius: var(--jul-hjoerne-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-s);
+  inset: calc(var(--jul-avstand-s) * -1);
+  justify-content: center;
+  position: absolute;
+  z-index: 3;
+}
+
+.oensker__snoekrystall {
+  animation: oensker-snurr 2s linear infinite;
+  color: var(--jul-snoe);
+  filter: drop-shadow(0 0 var(--jul-avstand-s) var(--jul-snoe));
+  font-size: var(--jul-tekst-xxl);
+}
+
+.oensker__overlegg-tekst {
+  color: var(--jul-krem);
+  font-family: var(--jul-font-skrift);
+  font-size: var(--jul-tekst-xl);
+  text-shadow: 0 var(--jul-avstand-xxs) var(--jul-avstand-xs) var(--jul-skygge);
+}
+
+.oensker__venter {
+  animation: oensker-pulser 1.6s ease-in-out infinite;
+  color: var(--jul-gull-lys);
+  font-family: var(--jul-font-skrift);
+  font-size: var(--jul-tekst-xxl);
+  margin: var(--jul-avstand-xxl) 0;
+  text-align: center;
+}
+
+.oensker__feil {
+  background: linear-gradient(160deg, var(--jul-krem), var(--jul-papir));
+  border-left: var(--jul-avstand-s) solid var(--jul-rod);
+  border-radius: var(--jul-hjoerne-m);
+  box-shadow: 0 var(--jul-avstand-s) var(--jul-avstand-l) var(--jul-skygge);
+  color: var(--jul-blekk);
+  margin: var(--jul-avstand-xl) auto;
+  max-width: 560px;
+  padding: var(--jul-avstand-l) var(--jul-avstand-xl);
+}
+
+.oensker__feil-tittel {
+  color: var(--jul-vinrod);
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-xl);
+  margin: 0 0 var(--jul-avstand-s);
+}
+
+.oensker__signatur {
+  color: var(--jul-gull-lys);
+  font-family: var(--jul-font-skrift);
+  font-size: var(--jul-tekst-xl);
+  margin: 0;
+  opacity: 0.85;
+  text-align: center;
+}
+
+@keyframes oensker-tone-inn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oensker-stokk {
+  to {
+    background-position: 28.28px 0;
+  }
+}
+
+@keyframes oensker-snurr {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes oensker-svai {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes oensker-pulser {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oensker__hilsen,
+  .oensker__tittel,
+  .oensker__fremdrift,
+  .oensker__stokk-fyll,
+  .oensker__tom-ikon,
+  .oensker__snoekrystall,
+  .oensker__venter {
+    animation: none;
+  }
+
+  .oensker__stokk-fyll {
+    transition: none;
+  }
+}

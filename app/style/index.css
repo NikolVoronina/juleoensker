@@ -1,0 +1,66 @@
+@import url("../../node_modules/@statens-pensjonskasse/designsystem-intern/dist/styles.css");
+
+:root {
+  --jul-natt-dyp: #0b1712;
+  --jul-natt: #12251d;
+  --jul-granskog: #1d4434;
+  --jul-gran: #2c6a4e;
+  --jul-gran-lys: #4f9a73;
+  --jul-vinrod: #6e1423;
+  --jul-rod: #b0243a;
+  --jul-rod-lys: #d9485c;
+  --jul-gull: #c9973a;
+  --jul-gull-lys: #f2d488;
+  --jul-krem: #fdf6e8;
+  --jul-papir: #f7ecd5;
+  --jul-papir-moerk: #ecdcb8;
+  --jul-kraft: #c9a678;
+  --jul-blekk: #3a2418;
+  --jul-blekk-dempet: #7b6150;
+  --jul-linje: #d9c39a;
+  --jul-snoe: #ffffff;
+  --jul-skygge: rgb(8 16 12 / 45%);
+  --jul-skygge-myk: rgb(8 16 12 / 22%);
+  --jul-glod: rgb(255 196 112 / 55%);
+  --jul-glod-svak: rgb(255 196 112 / 18%);
+  --jul-bokeh-rod: rgb(217 72 92 / 16%);
+  --jul-bokeh-gull: rgb(255 200 120 / 14%);
+  --jul-hvit-sloer: rgb(253 246 232 / 72%);
+  --jul-hvit-svak: rgb(255 255 255 / 55%);
+  --jul-font-skrift: "Great Vibes", "Brush Script MT", cursive;
+  --jul-font-tittel: "Playfair Display", georgia, serif;
+  --jul-font-tekst: "Lora", georgia, serif;
+  --jul-tekst-xs: 0.8rem;
+  --jul-tekst-s: 0.9rem;
+  --jul-tekst-m: 1rem;
+  --jul-tekst-l: 1.25rem;
+  --jul-tekst-xl: 1.6rem;
+  --jul-tekst-xxl: 2.4rem;
+  --jul-tekst-skrift: clamp(2.6rem, 8vw, 4.5rem);
+  --jul-avstand-xxs: 2px;
+  --jul-avstand-xs: 4px;
+  --jul-avstand-s: 8px;
+  --jul-avstand-m: 16px;
+  --jul-avstand-l: 24px;
+  --jul-avstand-xl: 40px;
+  --jul-avstand-xxl: 64px;
+  --jul-hjoerne-s: 6px;
+  --jul-hjoerne-m: 12px;
+  --jul-hjoerne-rund: 999px;
+  --jul-innhold-bredde: 960px;
+}
+
+.juletema {
+  background-attachment: fixed;
+  background-color: var(--jul-natt);
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--jul-bokeh-gull) 0, transparent 22%),
+    radial-gradient(circle at 88% 12%, var(--jul-bokeh-rod) 0, transparent 20%),
+    radial-gradient(circle at 75% 78%, var(--jul-bokeh-gull) 0, transparent 26%),
+    radial-gradient(circle at 20% 85%, var(--jul-bokeh-rod) 0, transparent 18%),
+    linear-gradient(180deg, var(--jul-natt-dyp) 0%, var(--jul-natt) 45%, var(--jul-granskog) 100%);
+  color: var(--jul-krem);
+  font-family: var(--jul-font-tekst);
+  margin: 0;
+  min-height: 100vh;
+}

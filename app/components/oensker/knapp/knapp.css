@@ -1,0 +1,81 @@
+.knapp {
+  align-items: center;
+  border: var(--jul-avstand-xxs) solid transparent;
+  border-radius: var(--jul-hjoerne-rund);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--jul-font-tekst);
+  font-size: var(--jul-tekst-s);
+  font-weight: 600;
+  gap: var(--jul-avstand-xs);
+  letter-spacing: 0.02em;
+  padding: var(--jul-avstand-s) var(--jul-avstand-m);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: var(--jul-avstand-xxs) solid var(--jul-gull);
+    outline-offset: var(--jul-avstand-xxs);
+  }
+}
+
+.knapp--primaer {
+  background: linear-gradient(180deg, var(--jul-rod-lys), var(--jul-rod) 60%, var(--jul-vinrod));
+  border-color: var(--jul-vinrod);
+  box-shadow:
+    0 var(--jul-avstand-xxs) var(--jul-avstand-s) var(--jul-skygge-myk),
+    inset 0 1px 0 var(--jul-hvit-svak);
+  color: var(--jul-krem);
+
+  &:hover {
+    box-shadow:
+      0 var(--jul-avstand-xs) var(--jul-avstand-m) var(--jul-glod),
+      inset 0 1px 0 var(--jul-hvit-svak);
+  }
+}
+
+.knapp--sekundaer {
+  background-color: transparent;
+  border-color: var(--jul-gran);
+  color: var(--jul-gran);
+
+  &:hover {
+    background-color: var(--jul-gran);
+    color: var(--jul-krem);
+  }
+}
+
+.knapp--fare {
+  background-color: var(--jul-vinrod);
+  border-color: var(--jul-vinrod);
+  color: var(--jul-krem);
+
+  &:hover {
+    background-color: var(--jul-rod);
+  }
+}
+
+.knapp--lenke {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--jul-blekk-dempet);
+  padding: var(--jul-avstand-xs) var(--jul-avstand-s);
+  text-decoration: underline;
+  text-decoration-color: var(--jul-kraft);
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--jul-rod);
+    transform: none;
+  }
+}

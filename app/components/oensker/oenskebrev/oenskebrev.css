@@ -1,0 +1,130 @@
+.oenskebrev {
+  animation: oenskebrev-brett-ut 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, var(--jul-linje) 31px 32px),
+    linear-gradient(135deg, var(--jul-krem), var(--jul-papir) 60%, var(--jul-papir-moerk));
+  border-radius: var(--jul-hjoerne-s);
+  box-shadow:
+    0 var(--jul-avstand-m) var(--jul-avstand-xl) var(--jul-skygge),
+    inset 0 0 var(--jul-avstand-xl) var(--jul-glod-svak);
+  color: var(--jul-blekk);
+  padding: var(--jul-avstand-xl) var(--jul-avstand-xl) var(--jul-avstand-l);
+  position: relative;
+
+  &::before {
+    border-left: var(--jul-avstand-xxs) solid var(--jul-rod-lys);
+    bottom: 0;
+    content: "";
+    left: var(--jul-avstand-l);
+    opacity: 0.5;
+    position: absolute;
+    top: 0;
+  }
+}
+
+.oenskebrev--lukket {
+  align-items: center;
+  animation: none;
+  background: transparent;
+  border: var(--jul-avstand-xxs) dashed var(--jul-gull);
+  box-shadow: none;
+  color: var(--jul-gull-lys);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-l);
+  font-style: italic;
+  gap: var(--jul-avstand-m);
+  justify-content: center;
+  padding: var(--jul-avstand-l);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+  width: 100%;
+
+  &::before {
+    content: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--jul-glod-svak);
+    box-shadow: 0 0 var(--jul-avstand-l) var(--jul-glod-svak);
+    outline: none;
+    transform: translateY(-2px);
+  }
+}
+
+.oenskebrev__konvolutt {
+  animation: oenskebrev-vink 3s ease-in-out infinite;
+  display: inline-block;
+  font-size: var(--jul-tekst-xl);
+}
+
+.oenskebrev__segl {
+  align-items: center;
+  background: radial-gradient(circle at 35% 35%, var(--jul-rod-lys), var(--jul-rod) 45%, var(--jul-vinrod));
+  border-radius: 50%;
+  box-shadow: 0 var(--jul-avstand-xxs) var(--jul-avstand-s) var(--jul-skygge);
+  color: var(--jul-gull-lys);
+  display: flex;
+  font-size: var(--jul-tekst-xl);
+  height: 56px;
+  justify-content: center;
+  position: absolute;
+  right: var(--jul-avstand-l);
+  top: calc(var(--jul-avstand-l) * -1);
+  transform: rotate(-12deg);
+  width: 56px;
+}
+
+.oenskebrev__tittel {
+  color: var(--jul-vinrod);
+  font-family: var(--jul-font-skrift);
+  font-size: var(--jul-tekst-xxl);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 var(--jul-avstand-m);
+}
+
+@keyframes oenskebrev-brett-ut {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-12deg) translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oenskebrev-vink {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  85% {
+    transform: rotate(-14deg) scale(1.1);
+  }
+
+  92% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oenskebrev,
+  .oenskebrev__konvolutt {
+    animation: none;
+  }
+}
+
+@media (width <= 600px) {
+  .oenskebrev {
+    padding: var(--jul-avstand-l) var(--jul-avstand-m) var(--jul-avstand-m) var(--jul-avstand-xl);
+  }
+}

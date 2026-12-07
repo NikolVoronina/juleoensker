@@ -1,0 +1,75 @@
+{
+  "name": "@statens-pensjonskasse/juleliste",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Administrere juleønsker til de ansatte",
+  "type": "module",
+  "imports": {
+    "#backend/*": "./backend/*.ts",
+    "#shared/*": "./shared/*.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build",
+    "tbv": "npm run lint && npm run test && npm run backend:smoke && npm run build",
+    "start": "vite",
+    "backend": "node backend/index.ts",
+    "backend:utvikling": "node --watch --env-file=.env --inspect backend/index.ts",
+    "backend:smoke": "node backend/smoke.ts",
+    "test": "tsc -b && vitest run",
+    "test:watch": "vitest",
+    "lint": "npm run lint:code && npm run lint:style",
+    "lint:fix": "biome check --write && npm run lint:style -- --fix",
+    "format:code": "biome format --write",
+    "lint:code": "biome ci",
+    "lint:style": "stylelint \"**/*.css\" --config-basedir node_modules/@statens-pensjonskasse/stylelint-base"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/statens-pensjonskasse/juleliste"
+  },
+  "keywords": [
+    "web",
+    "react",
+    "vite",
+    "express"
+  ],
+  "bugs": {
+    "email": ""
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
+    "@statens-pensjonskasse/biome": "^2.0.23",
+    "@statens-pensjonskasse/designsystem-intern": "^6.7.23",
+    "@statens-pensjonskasse/stylelint-base": "^2.0.21",
+    "@statens-pensjonskasse/webrequest": "^3.7.81",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.6",
+    "react-redux": "^9.2.0",
+    "react-router": "^8.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.1"
+  },
+  "dependencies": {
+    "@statens-pensjonskasse/prometheus-healthcheck-format": "^3.1.114",
+    "@statens-pensjonskasse/proxy-middleware": "1.2.54",
+    "@statens-pensjonskasse/puma-logg": "^6.3.99",
+    "@statens-pensjonskasse/sikkerhet-tilgang-middleware": "^7.12.37",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-prom-bundle": "^8.0.0"
+  }
+}

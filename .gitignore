@@ -1,0 +1,17 @@
+# Avhengigheter og bygg
+node_modules/
+dist
+
+# Rapporter fra tester og bygg
+coverage/
+.vitest/
+
+# Lokale git-worktrees, f.eks. fra Claude Code
+.claude/worktrees/
+
+# Editor og operativsystem
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.iml
+.DS_Store

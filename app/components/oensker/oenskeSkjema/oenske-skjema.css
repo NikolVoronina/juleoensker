@@ -1,0 +1,82 @@
+.oenske-skjema {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-m);
+}
+
+.oenske-skjema__felt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jul-avstand-xs);
+}
+
+.oenske-skjema__etikett {
+  color: var(--jul-blekk);
+  font-family: var(--jul-font-tittel);
+  font-size: var(--jul-tekst-m);
+  font-weight: 600;
+}
+
+.oenske-skjema__valgfritt {
+  color: var(--jul-blekk-dempet);
+  font-family: var(--jul-font-tekst);
+  font-size: var(--jul-tekst-xs);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.oenske-skjema__inndata {
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--jul-avstand-xxs) dashed var(--jul-kraft);
+  border-radius: 0;
+  color: var(--jul-blekk);
+  font-family: var(--jul-font-tekst);
+  font-size: var(--jul-tekst-l);
+  font-style: italic;
+  padding: var(--jul-avstand-xs) var(--jul-avstand-xxs);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &::placeholder {
+    color: var(--jul-blekk-dempet);
+    opacity: 0.6;
+  }
+
+  &:focus {
+    background-color: var(--jul-glod-svak);
+    border-bottom-color: var(--jul-rod);
+    border-bottom-style: solid;
+    outline: none;
+  }
+}
+
+.oenske-skjema__inndata--tekstomraade {
+  font-size: var(--jul-tekst-m);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.oenske-skjema__inndata--feil {
+  border-bottom-color: var(--jul-rod);
+  border-bottom-style: solid;
+}
+
+.oenske-skjema__feil {
+  color: var(--jul-rod);
+  font-size: var(--jul-tekst-s);
+  margin: 0;
+
+  &::before {
+    content: "❄ ";
+  }
+}
+
+.oenske-skjema__knapper {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jul-avstand-s);
+  margin-top: var(--jul-avstand-xs);
+}

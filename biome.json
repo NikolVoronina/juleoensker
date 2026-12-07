@@ -1,0 +1,165 @@
+{
+  "extends": ["@statens-pensjonskasse/biome/config"],
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "defaultBranch": "main"
+  },
+  "linter": {
+    "rules": {
+      "complexity": {
+        "useMaxParams": {
+          "level": "error",
+          "options": {
+            "max": 4
+          }
+        }
+      },
+      "correctness": {
+        "useImportExtensions": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**", "!backend/**", "!shared/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useImportExtensions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["backend/**", "shared/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUndeclaredDependencies": {
+              "level": "error",
+              "options": {
+                "devDependencies": ["**/*.test.ts"]
+              }
+            }
+          },
+          "style": {
+            "useImportType": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["backend/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "__dirname": "Backend er ESM: bruk import.meta.dirname.",
+                  "__filename": "Backend er ESM: bruk import.meta.filename.",
+                  "require": "Backend er ESM: bruk import (eller createRequire fra node:module).",
+                  "module": "Backend er ESM: bruk export.",
+                  "exports": "Backend er ESM: bruk export."
+                }
+              }
+            },
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/app/**"],
+                    "message": "Backend kan ikke importere fra app/: imaget har bare backend/, shared/, dist/, node_modules/ og package.json (customContent i containerify.json)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["shared/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "__dirname": "Koden i shared/ kjører også i nettleseren. Kode som trenger filstier, hører hjemme i backend/.",
+                  "__filename": "Koden i shared/ kjører også i nettleseren. Kode som trenger filstier, hører hjemme i backend/.",
+                  "require": "Koden i shared/ er ESM: bruk import.",
+                  "module": "Koden i shared/ er ESM: bruk export.",
+                  "exports": "Koden i shared/ er ESM: bruk export.",
+                  "process": "Koden i shared/ kjører også i nettleseren, der process ikke finnes. Send verdien inn som parameter.",
+                  "Buffer": "Koden i shared/ kjører også i nettleseren, der Buffer ikke finnes. Bruk btoa/atob eller TextEncoder.",
+                  "global": "Koden i shared/ kjører også i nettleseren, der global ikke finnes. Bruk globalThis."
+                }
+              }
+            },
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/app/**"],
+                    "message": "shared/ kan ikke importere fra app/: backend bruker også shared/, og imaget har ikke app/ (customContent i containerify.json)."
+                  },
+                  {
+                    "group": ["**/backend/**", "#backend/**"],
+                    "message": "shared/ kan ikke importere fra backend/: koden i shared/ havner også i bundelen til nettleseren."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["app/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "process": "Finnes ikke i nettleseren. Bruk import.meta.env.DEV/PROD, eller hent verdien fra backend.",
+                  "Buffer": "Finnes ikke i nettleseren. Bruk btoa/atob eller TextEncoder.",
+                  "global": "Finnes ikke i nettleseren. Bruk globalThis.",
+                  "require": "Finnes ikke i nettleseren. Bruk import."
+                }
+              }
+            },
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "react-redux": {
+                    "importNames": ["useDispatch", "useSelector", "useStore"],
+                    "message": "Bruk useAppDispatch, useAppSelector og useAppStore fra app/store/configureStore.ts, så typene til storen følger med."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["app/store/configureStore.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    }
+  ]
+}
